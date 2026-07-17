@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dostum | Ev Heyvanları Hoteli & Canlı İzləmə</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Flag Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="#home" class="logo" onclick="smoothScroll(event, 'home')">
+                <i class="fa-solid fa-paw"></i>
+                <span>Dostum</span>
+            </a>
+            
+            <div class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active" data-target="home" data-i18n="nav_home" onclick="smoothScroll(event, 'home')">Ana Səhifə</a>
+                <a href="#about" class="nav-link" data-target="about" data-i18n="nav_about" onclick="smoothScroll(event, 'about')">Haqqımızda</a>
+                <a href="#services" class="nav-link" data-target="services" data-i18n="nav_services" onclick="smoothScroll(event, 'services')">Xidmətlər</a>
+                <a href="#gallery" class="nav-link" data-target="gallery" data-i18n="nav_gallery" onclick="smoothScroll(event, 'gallery')">Görülən İşlər</a>
+                <a href="#pricing" class="nav-link" data-target="pricing" data-i18n="nav_pricing" onclick="smoothScroll(event, 'pricing')">Qiymətlər</a>
+                <a href="#booking" class="nav-link" data-target="booking" data-i18n="nav_booking" onclick="smoothScroll(event, 'booking')">Rezervasiya</a>
+                <a href="#dashboard" class="nav-link" id="link-dashboard" data-target="dashboard" data-i18n="nav_dashboard" onclick="smoothScroll(event, 'dashboard')" style="display: none;">Canlı İzləmə</a>
+                <a href="#faq" class="nav-link" data-target="faq" data-i18n="nav_faq" onclick="smoothScroll(event, 'faq')">S.S.S.</a>
+            </div>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="icon-btn" id="theme-toggle" title="Light/Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Language Dropdown -->
+                <div class="lang-dropdown">
+                    <button class="icon-btn lang-btn" id="lang-btn">
+                        <span id="current-flag" class="fi fi-az"></span> <span id="current-lang">AZ</span> <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    </button>
+                    <div class="lang-menu" id="lang-menu">
+                        <div class="lang-option" onclick="changeLang('az')"><span class="fi fi-az"></span> AZ</div>
+                        <div class="lang-option" onclick="changeLang('tr')"><span class="fi fi-tr"></span> TR</div>
+                        <div class="lang-option" onclick="changeLang('en')"><span class="fi fi-gb"></span> EN</div>
+                        <div class="lang-option" onclick="changeLang('ru')"><span class="fi fi-ru"></span> RU</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="smoothScroll(event, 'booking')" data-i18n="btn_reserve_nav">Rezervasiya Et</button>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="main-content">
+        <!-- Hero Section -->
+        <section class="page-section hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="hero-tag" data-i18n="hero_tag">Ev Heyvanınız Üçün 5 Ulduzlu Tətil</span>
+                    <h1 class="hero-title" data-i18n="hero_title">Siz Tətildə Olarkən Dostunuz <span>Təhlükəsiz və Xoşbəxtdir</span></h1>
+                    <p class="hero-desc" data-i18n="hero_desc">İt, pişik və bütün ev heyvanlarınız üçün lüks konaklama, qida, peşəkar baytar nəzarəti və canlı izləmə imkanı təqdim edən premium pet resort.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="smoothScroll(event, 'booking')" data-i18n="btn_reserve_now">İndi Yer Ayır</button>
+                        <button class="btn btn-secondary" onclick="smoothScroll(event, 'services')" data-i18n="btn_discover">Xidmətləri Kəşf Et</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image-wrapper">
+                        <!-- High Quality Unsplash Image -->
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Pet Hotel">
+                    </div>
+                    <!-- Floating Cards -->
+                    <div class="floating-card floating-card-1">
+                        <div class="floating-icon success">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="floating-text">
+                            <h5 data-i18n="float1_title">150+ Aktiv Qonaq</h5>
+                            <p data-i18n="float1_desc">Hazırda hotelimizdə qalan dostlarımız</p>
+                        </div>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <div class="floating-icon info">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <div class="floating-text">
+                            <h5 data-i18n="float2_title">Canlı Yayım Aktivdir</h5>
+                            <p data-i18n="float2_desc">7/24 kəsintisiz HD izləmə</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="page-section about-section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle" data-i18n="sec_about_sub">Haqqımızda</span>
+                    <h2 class="section-title" data-i18n="sec_about_title">Biz Kimik?</h2>
+                    <p class="section-desc" data-i18n="sec_about_desc">Heyvanlara olan sevgimizi peşəkarlıqla birləşdirərək ölkənin ən yaxşı pet otelini yaratdıq.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text-content">
+                        <h3 data-i18n="about_h3">Sevgi və Güvənin Ünvanı</h3>
+                        <p data-i18n="about_p1">Dostum olaraq missiyamız siz səyahətdə və ya işdə olarkən sevimli dostlarınızın özlərini evindəki kimi hiss etməsini təmin etməkdir.</p>
+                        <p data-i18n="about_p2">Təcrübəli baxıcılarımız, sertifikatlı baytarlarımız ve xüsusi hazırlanmış əyləncə sahələrimizlə heyvanlarınız üçün yalnız bir "qonaqlama" deyil, əsl "tətil" təcrübəsi təqdim edirik.</p>
+                        <ul class="about-features-list">
+                            <li><i class="fa-solid fa-shield-cat"></i> <span data-i18n="about_f1">10+ İllik Təcrübə</span></li>
+                            <li><i class="fa-solid fa-user-doctor"></i> <span data-i18n="about_f2">24/7 Baytar Nəzarəti</span></li>
+                            <li><i class="fa-solid fa-leaf"></i> <span data-i18n="about_f3">Ekoloji Təmiz Mühit</span></li>
+                        </ul>
+                    </div>
+                    <div class="about-image-content">
+                        <img src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=800&q=80" alt="Haqqımızda Pet Hotel" class="rounded-img shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="page-section services" id="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle" data-i18n="sec_serv_sub">Ayrıcalıqlarımız</span>
+                    <h2 class="section-title" data-i18n="sec_serv_title">Niyə Dostum?</h2>
+                    <p class="section-desc" data-i18n="sec_serv_desc">Dostunuzun hotelimizdə keçirdiyi hər anın komfortlu, sağlam və əyləncəli keçməsi üçün hər bir detalı düşündük.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-hotel"></i></div>
+                        <h3 data-i18n="serv1_title">Lüks Konaklama</h3>
+                        <p data-i18n="serv1_desc">Hər ev heyvanına özəl isitməli/kondisionerli otaqlar, antibakterial yataqlar və gigiyenik yaşam sahələri.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <h3 data-i18n="serv2_title">Qurme Qidalanma</h3>
+                        <p data-i18n="serv2_desc">Baytar təsdiqli özəl yeməklər, təzə su bulaqları və dostunuzun dietasına uyğun xüsusi öğünlər.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-basketball"></i></div>
+                        <h3 data-i18n="serv3_title">Oyun & Aktivite</h3>
+                        <p data-i18n="serv3_desc">Geniş çəmənlik bağçamızda fərdi və ya qrup halında mütəxəssis təlimçi yoldaşlığında oyun saatları.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h3 data-i18n="serv4_title">Baytar Nəzarəti</h3>
+                        <p data-i18n="serv4_desc">7/24 sağlamlıq izləmə, rutin yoxlamalar, təcili vəziyyət dəstəyi və fərdi dərman təqibi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery / Görülən İşlər -->
+        <section class="page-section gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle" data-i18n="sec_gal_sub">Görülən İşlər</span>
+                    <h2 class="section-title" data-i18n="sec_gal_title">Xoşbəxt Dostlarımız</h2>
+                    <p class="section-desc" data-i18n="sec_gal_desc">Bizimlə tətil edən bəzi sevimli qonaqlarımızın ən gözəl anları.</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="assets/gallery_1.jpg" alt="Dog resting on comfortable bed"></div>
+                    <div class="gallery-item"><img src="assets/gallery_2.jpg" alt="Cat looking out window in cozy room"></div>
+                    <div class="gallery-item"><img src="assets/gallery_3.jpg" alt="Dog playing indoors"></div>
+                    <div class="gallery-item"><img src="assets/gallery_4.jpg" alt="Dogs in indoor play area"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="page-section pricing-section" id="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle" data-i18n="sec_price_sub">Qiymətlər</span>
+                    <h2 class="section-title" data-i18n="sec_price_title">Konaklama Paketləri</h2>
+                    <p class="section-desc" data-i18n="sec_price_desc">Büdcənizə və dostunuzun ehtiyaclarına ən uyğun olan paketi seçin.</p>
+                </div>
+                <div class="pricing-grid">
+                    <!-- Standard -->
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3 data-i18n="pkg1_title">Standart Suite</h3>
+                            <div class="price">40 ₼<span data-i18n="per_day"> / gün</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg1_f1">Rahat Fərdi Bölmə</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg1_f2">Standart Premium Yemək</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg1_f3">Günde 2 Dəfə Bağça Gəzintisi</span></li>
+                            <li><i class="fa-solid fa-xmark text-danger"></i> <span data-i18n="pkg1_f4">Canlı Kamera Yoxdur</span></li>
+                        </ul>
+                        <button class="btn btn-secondary w-100" onclick="smoothScroll(event, 'booking'); setPreselectedPackage('standard')" data-i18n="btn_choose">Bunu Seç</button>
+                    </div>
+                    <!-- Deluxe -->
+                    <div class="pricing-card popular">
+                        <div class="popular-badge" data-i18n="badge_popular">Ən Çox Seçilən</div>
+                        <div class="pricing-header">
+                            <h3 data-i18n="pkg2_title">Deluxe Otaq</h3>
+                            <div class="price">75 ₼<span data-i18n="per_day"> / gün</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg2_f1">Geniş Özəl Suite</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg2_f2">Qurme / Təzə Ev Yeməyi</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg2_f3">Gündə 4 Dəfə Oyun Saatı</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg2_f4">Gündəlik Şəkil Göndərimi</span></li>
+                        </ul>
+                        <button class="btn btn-primary w-100" onclick="smoothScroll(event, 'booking'); setPreselectedPackage('deluxe')" data-i18n="btn_choose">Bunu Seç</button>
+                    </div>
+                    <!-- Royal -->
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3 data-i18n="pkg3_title">VIP Royal Suite</h3>
+                            <div class="price">120 ₼<span data-i18n="per_day"> / gün</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg3_f1">Kameralı Nəhəng Suite</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg3_f2">Özəl Diyet Proqramı</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg3_f3">7/24 Fərdi Diqqət & Oyun</span></li>
+                            <li><i class="fa-solid fa-check text-success"></i> <span data-i18n="pkg3_f4">Pulsuz Spa & Grooming</span></li>
+                        </ul>
+                        <button class="btn btn-secondary w-100" onclick="smoothScroll(event, 'booking'); setPreselectedPackage('royal')" data-i18n="btn_choose">Bunu Seç</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section class="page-section booking-section" id="booking">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle" data-i18n="sec_book_sub">Rezervasiya</span>
+                    <h2 class="section-title" data-i18n="sec_book_title">Yerinizi İndi Ayırın</h2>
+                </div>
+                <div class="booking-container">
+                    <!-- Progress Steps -->
+                    <div class="booking-progress">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                        <div class="step-node active" data-step="1"><div class="step-num">1</div><span class="step-label" data-i18n="step1">Dostumuz</span></div>
+                        <div class="step-node" data-step="2"><div class="step-num">2</div><span class="step-label" data-i18n="step2">Tarixlər</span></div>
+                        <div class="step-node" data-step="3"><div class="step-num">3</div><span class="step-label" data-i18n="step3">Xidmətlər</span></div>
+                        <div class="step-node" data-step="4"><div class="step-num">4</div><span class="step-label" data-i18n="step4">Özət</span></div>
+                    </div>
+
+                    <form id="booking-form" onsubmit="event.preventDefault();">
+                        <!-- Step 1: Pet Info -->
+                        <div class="booking-step-content active" id="step-1-content">
+                            <div class="step-title-block">
+                                <h3 data-i18n="s1_title">Sevimli Dostumuzu Tanıyalım</h3>
+                                <p data-i18n="s1_desc">Ona ən uyğun otağı və baxımı təqdim edə bilməyimiz üçün əsas məlumatları daxil edin.</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="lbl_pet_type">Heyvan Növü</label>
+                                <div class="pet-select-grid">
+                                    <div class="pet-type-card selected" onclick="selectPetType('dog', this)"><i class="fa-solid fa-dog"></i><span data-i18n="pet_dog">İt</span></div>
+                                    <div class="pet-type-card" onclick="selectPetType('cat', this)"><i class="fa-solid fa-cat"></i><span data-i18n="pet_cat">Pişik</span></div>
+                                    <div class="pet-type-card" onclick="selectPetType('bird', this)"><i class="fa-solid fa-dove"></i><span data-i18n="pet_bird">Quş</span></div>
+                                    <div class="pet-type-card" onclick="selectPetType('other', this)"><i class="fa-solid fa-paw"></i><span data-i18n="pet_other">Digər</span></div>
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group"><label class="form-label" for="pet-name" data-i18n="lbl_pet_name">Onun Adı nədir?</label><input type="text" id="pet-name" class="form-control" placeholder="..." required></div>
+                                <div class="form-group"><label class="form-label" for="pet-breed" data-i18n="lbl_pet_breed">Cinsi / Növü</label><input type="text" id="pet-breed" class="form-control" placeholder="..." required></div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group"><label class="form-label" for="pet-age" data-i18n="lbl_pet_age">Yaşı (İl)</label><input type="number" id="pet-age" class="form-control" placeholder="2" min="0" required></div>
+                                <div class="form-group"><label class="form-label" for="owner-phone" data-i18n="lbl_owner_phone">Telefon Nömrəniz</label><input type="tel" id="owner-phone" class="form-control" placeholder="055..." required></div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Date & Notes -->
+                        <div class="booking-step-content" id="step-2-content">
+                            <div class="step-title-block">
+                                <h3 data-i18n="s2_title">Konaklama Tarixləri</h3>
+                                <p data-i18n="s2_desc">Giriş və çıxış tarixlərini təyin edin, varsa xüsusi ehtiyacları qeyd edin.</p>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group"><label class="form-label" for="check-in" data-i18n="lbl_checkin">Giriş Tarixi (Check-in)</label><input type="date" id="check-in" class="form-control" required></div>
+                                <div class="form-group"><label class="form-label" for="check-out" data-i18n="lbl_checkout">Çıxış Tarixi (Check-out)</label><input type="date" id="check-out" class="form-control" required></div>
+                            </div>
+                            <div class="form-group"><label class="form-label" for="special-notes" data-i18n="lbl_notes">Qidalanma, Sağlamlıq və Xüsusi Qeydlər</label><textarea id="special-notes" class="form-control" rows="4"></textarea></div>
+                        </div>
+
+                        <!-- Step 3: Packages & Services -->
+                        <div class="booking-step-content" id="step-3-content">
+                            <div class="step-title-block">
+                                <h3 data-i18n="s3_title">Konsept və Ekstra Xidmətlər</h3>
+                                <p data-i18n="s3_desc">Dostunuz üçün ən uyğun paketi və ekstra konfort xidmətlərini seçin.</p>
+                            </div>
+                            
+                            <label class="form-label" data-i18n="lbl_pkg_select">Konaklama Paketi Seçin</label>
+                            <div class="package-grid">
+                                <div class="package-card selected" id="pkg-standard" onclick="selectPackage('standard', 40, this)">
+                                    <span class="package-badge" data-i18n="badge_eco">Ekonomik</span><div class="package-name" data-i18n="pkg1_title">Standart Suite</div><div class="package-price">40 ₼<span data-i18n="per_day"> / Gün</span></div>
+                                </div>
+                                <div class="package-card recommended" id="pkg-deluxe" onclick="selectPackage('deluxe', 75, this)">
+                                    <span class="package-badge" data-i18n="badge_popular">Populyar</span><div class="package-name" data-i18n="pkg2_title">Deluxe Otaq</div><div class="package-price">75 ₼<span data-i18n="per_day"> / Gün</span></div>
+                                </div>
+                                <div class="package-card royal" id="pkg-royal" onclick="selectPackage('royal', 120, this)">
+                                    <span class="package-badge" data-i18n="badge_royal">Kraliyyət</span><div class="package-name" data-i18n="pkg3_title">VIP Royal Suite</div><div class="package-price">120 ₼<span data-i18n="per_day"> / Gün</span></div>
+                                </div>
+                            </div>
+
+                            <label class="form-label" style="margin-top: 2rem;" data-i18n="lbl_addons">Ekstra Ayrıcalıqlar</label>
+                            <div class="addon-list">
+                                <div class="addon-item" onclick="toggleAddon('webcam', 10, this)">
+                                    <div class="addon-left"><div class="custom-checkbox"><i class="fa-solid fa-check"></i></div><div class="addon-info"><h4 data-i18n="addon1_title">7/24 Canlı HD Kamera Erişimi</h4><p data-i18n="addon1_desc">Tətbiq üzərindən canlı izləyin.</p></div></div><div class="addon-price" data-i18n="addon1_price">+10 ₼ / Gün</div>
+                                </div>
+                                <div class="addon-item" onclick="toggleAddon('grooming', 30, this, true)">
+                                    <div class="addon-left"><div class="custom-checkbox"><i class="fa-solid fa-check"></i></div><div class="addon-info"><h4 data-i18n="addon2_title">Pet Spa & Grooming (Kuaför)</h4><p data-i18n="addon2_desc">Dırnaq kəsimi, yuyulma və taranma.</p></div></div><div class="addon-price" data-i18n="addon2_price">+30 ₼ (Tək Səfər)</div>
+                                </div>
+                                <div class="addon-item" onclick="toggleAddon('vet', 40, this, true)">
+                                    <div class="addon-left"><div class="custom-checkbox"><i class="fa-solid fa-check"></i></div><div class="addon-info"><h4 data-i18n="addon3_title">Baytar Müayinəsi & Check-up</h4><p data-i18n="addon3_desc">Giriş və çıxışda ümumi yoxlama.</p></div></div><div class="addon-price" data-i18n="addon3_price">+40 ₼ (Tək Səfər)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Summary -->
+                        <div class="booking-step-content" id="step-4-content">
+                            <div class="step-title-block">
+                                <h3 data-i18n="s4_title">Rezervasiya Özəti</h3>
+                                <p data-i18n="s4_desc">Məlumatları yoxlayın və rezervasiyanı təsdiqləyin.</p>
+                            </div>
+                            <div class="summary-container">
+                                <div class="summary-card">
+                                    <h3 data-i18n="sum_title">Məlumatlar</h3>
+                                    <div class="summary-details">
+                                        <div class="summary-row"><span class="summary-label" data-i18n="sum_pet">Ev Heyvanı:</span><span class="summary-val" id="sum-pet-name">-</span></div>
+                                        <div class="summary-row"><span class="summary-label" data-i18n="sum_dates">Tarixlər:</span><span class="summary-val" id="sum-dates">-</span></div>
+                                        <div class="summary-row"><span class="summary-label" data-i18n="sum_room">Seçilən Otaq:</span><span class="summary-val" id="sum-package">-</span></div>
+                                        <div class="summary-row"><span class="summary-label" data-i18n="sum_addons">Ekstra Xidmətlər:</span><span class="summary-val" id="sum-addons">-</span></div>
+                                    </div>
+                                </div>
+                                <div class="summary-price-box">
+                                    <h4 data-i18n="sum_total_title">Hesablanan Yekun Məbləğ</h4>
+                                    <div class="total-price" id="sum-total-price">0 ₼</div>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 10px;" data-i18n="sum_info">Ödəniş hotelə girişdə nəğd və ya kart ilə ediləcəkdir.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Footer -->
+                        <div class="booking-footer">
+                            <button type="button" class="btn btn-secondary" id="btn-prev" onclick="prevStep()" style="visibility: hidden;" data-i18n="btn_prev">Geri</button>
+                            <button type="button" class="btn btn-primary" id="btn-next" onclick="nextStep()" data-i18n="btn_next">İrəli</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Dashboard (Canlı Takip Paneli) -->
+        <section class="page-section dashboard-section" id="dashboard" style="display: none;">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 2rem;">
+                    <span class="section-subtitle" data-i18n="dash_sub">Canlı İzləmə Sistemi</span>
+                    <h2 class="section-title" id="dash-title">Dostunuzun Vəziyyəti</h2>
+                    <p class="section-desc" data-i18n="dash_desc">Aşağıdakı paneldən dostunuzu canlı izləyə, vəziyyətini yoxlaya və baxıcılara tapşırıq verə bilərsiniz.</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Sol Tərəf -->
+                    <div class="dashboard-card">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-camera"></i> <span data-i18n="dash_cam_title">Suite Canlı Yayımı</span></h3>
+                        <div class="webcam-container">
+                            <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=800&q=80" alt="Pet Webcam" class="webcam-image">
+                            <div class="webcam-overlay">
+                                <div class="webcam-header"><div class="webcam-badge" data-i18n="badge_live">CANLI</div><span class="webcam-room-info" id="webcam-room-label">Suite 104</span></div>
+                                <div class="webcam-footer"><span id="webcam-date">10/07/2026</span><span id="webcam-time">12:00:00</span></div>
+                            </div>
+                        </div>
+                        
+                        <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;" data-i18n="dash_status_title">Anlıq Keyfiyyət Göstəriciləri</h3>
+                        <div class="status-grid">
+                            <div class="status-box"><div class="status-label"><i class="fa-solid fa-bowl-food" style="color: var(--primary);"></i><span data-i18n="status_food">Toxluq</span></div><div class="status-bar-bg"><div class="status-bar-fill hunger" id="bar-hunger" style="width: 85%;"></div></div></div>
+                            <div class="status-box"><div class="status-label"><i class="fa-solid fa-heart" style="color: var(--secondary);"></i><span data-i18n="status_happy">Xoşbəxtlik</span></div><div class="status-bar-bg"><div class="status-bar-fill happiness" id="bar-happiness" style="width: 90%;"></div></div></div>
+                            <div class="status-box"><div class="status-label"><i class="fa-solid fa-bolt" style="color: var(--accent);"></i><span data-i18n="status_energy">Enerji</span></div><div class="status-bar-bg"><div class="status-bar-fill energy" id="bar-energy" style="width: 75%;"></div></div></div>
+                        </div>
+
+                        <h3 style="font-size: 1.25rem; margin: 2rem 0 1.25rem;" data-i18n="dash_action_title">Baxıcı ilə Əlaqə</h3>
+                        <div class="hero-buttons" style="gap: 0.75rem;">
+                            <button class="btn btn-secondary" onclick="simulateInteract('treat')" id="btn-treat"><i class="fa-solid fa-cookie"></i> <span data-i18n="btn_treat">Ödül Yeməyi Ver</span></button>
+                            <button class="btn btn-secondary" onclick="simulateInteract('play')" id="btn-play"><i class="fa-solid fa-baseball-bat-ball"></i> <span data-i18n="btn_play">Oyun Sahəsinə Çıxar</span></button>
+                            <button class="btn btn-secondary" onclick="simulateInteract('rest')" id="btn-rest"><i class="fa-solid fa-bed"></i> <span data-i18n="btn_rest">Dinləndir</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Tərəf: Timeline -->
+                    <div class="dashboard-card" style="display: flex; flex-direction: column;">
+                        <h3 class="timeline-title"><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> <span data-i18n="dash_timeline_title">Günlük Fəaliyyət Jurnalı</span></h3>
+                        <div style="flex-grow: 1; overflow-y: auto; max-height: 500px; padding-right: 0.5rem;">
+                            <div class="timeline-list" id="timeline-events">
+                                <div class="timeline-item"><div class="timeline-node"></div><div class="timeline-time">10:30</div><div class="timeline-desc" id="event-start">Dostumuz hotelə giriş etdi.</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="page-section faq-section" id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle" data-i18n="sec_faq_sub">Sıkca Verilən Suallar</span>
+                    <h2 class="section-title" data-i18n="sec_faq_title">Maraqlandıran Məsələlər</h2>
+                </div>
+                <div class="faq-grid">
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question"><span data-i18n="faq1_q">Heyvanımı gətirərkən nələr lazımdır?</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-answer" data-i18n="faq1_a">Peyvənd pasportu mütləqdir. Öyrəşdiyi yemi, ən sevdiyi oyuncağı gətirə bilərsiniz. Bu, adaptasiyanı asanlaşdırır.</div>
+                    </div>
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question"><span data-i18n="faq2_q">Kameraya necə qoşulacağam?</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-answer" data-i18n="faq2_a">Rezervasiya təsdiqləndikdən sonra sizə SMS/E-poçt ilə canlı izləmə linki göndəriləcək. Həmçinin saytdakı Canlı İzləmə panelindən də baxa bilərsiniz.</div>
+                    </div>
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question"><span data-i18n="faq3_q">Təcili hallarda nə edirsiniz?</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-answer" data-i18n="faq3_a">7/24 baytarımız mövcuddur. Hər hansı bir problemdə ilk müdaxilə edilir və dərhal sizinlə əlaqə saxlanılır.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div class="f-logo"><i class="fa-solid fa-paw"></i> Dostum</div>
+                <p><span data-i18n="footer_copy">&copy; 2026 Bütün Hüquqlar Qorunur.</span></p>
+                <div style="display: flex; gap: 15px; font-size: 1.5rem; color: var(--text-secondary);">
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Full Screen Loader Overlay -->
+    <div id="loader-overlay" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loader-text">Gözləyin...</div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
